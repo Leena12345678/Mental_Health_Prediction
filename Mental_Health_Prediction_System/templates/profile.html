@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='animations.css')}}">
+  <style>
+     *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    body{
+      background: url("{{ url_for('static',filename='Images/register_bg.jpg')}}");
+      background-size: cover;
+    }
+    .upper-header{
+        width: 100%;
+        height: 80px;
+        background: #005045;
+        color: #f7f7f7;
+        display: flex;
+        align-items: center;
+        padding-left: 20px;
+
+    }
+    .upper-header a{
+        margin-left: 15px;
+        color: #f7f7f7;
+    }
+
+
+
+    header{
+        z-index: 999;
+        position: absolute;
+        top: 60px;
+        left: 0px;
+        width: 90%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        transition: 0.5s ease; 
+        background: #ffffff;
+        height: 80px;
+        margin-left: 5%;
+        border-radius: 10px;
+    }
+    header .title{
+        height: 50px;
+        width: 30px;
+    
+    }
+    .title img{
+        height: 60px;
+        width: 150px;
+        margin-left: 70px;
+    }
+    .nav-bar{
+        position: relative;
+    }
+    .nav-items a{
+        position: relative;
+        color: #597931;
+        font-size: 1em;
+        font-weight: 500;
+        text-decoration: none;
+        margin-left: 30px;
+        transition: 0.3s ease;
+    }
+    .nav-items a:before{
+        content: '';
+        position: absolute;
+        background-color: #597931;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        transition: 0.3s ease;
+    }
+    .nav-items a:hover:before{
+        width: 100%;
+    }
+    .nav-link.active {
+      border-bottom: 2px solid #597931;
+    }
+    #profile-picture{
+    margin: 0;
+    margin-top: 10px;
+    }
+
+
+    .profile-box {
+      max-width: 700px;
+      margin: 50px auto;
+      margin-top: 100px;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      animation: slideUp 1s ease forwards;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-header img {
+      width: 60px;
+      height: 60px;
+      background-color: #597931;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .logout{
+      display: block;
+      margin-left: 400px;
+      font-size: 10px;
+    }
+    #logout-btn{
+      height: 30px;
+      width: 20px;
+      background-color: #ffffff;
+      border: none;
+    }
+    .logout-img:hover {
+        transform: scale(1.2);
+        transition: 0.2s;
+        cursor: pointer;
+      } 
+
+
+    .details p {
+      margin: 5px 0;
+    }
+
+    .report-buttons {
+      margin-top: 20px;
+      margin-left: 0px;
+    }
+
+    .report-buttons button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid black;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .report-buttons button:hover{
+      border: 1.5px solid #000000;
+      background-color: #c2c2c2;
+    }
+    #report-details{
+      background-color: rgb(255, 240, 213);
+      color: #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border: #000000;
+      padding: 20px;
+      animation: slideInFromLeft 1s ease forwards;
+    }
+    .login-msg {
+      text-align: center;
+      margin-top: 100px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .login-msg a {
+      color: #597931;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+    <div class="upper-header">Take a step for your Mental Health. <a href="#">From now</a></div><br>
+    <header>
+        <a href="#" class="title"><img src="{{ url_for('static',filename='Images/logo-black.png')}}" alt=""></a>
+        <div class="nav-bar">
+            <div class="nav-items">
+                <a href="{{ url_for('home')}}">Home</a>
+                <a href="{{ url_for('about')}}">About</a>
+                <a href="{{ url_for('register')}}">Register</a>
+                <a href="{{ url_for('detect')}}">Detect</a>
+                <a href="{{ url_for('contact')}}">Contact</a>
+                <a href="#" class="nav-link active"><img id="profile-picture" src="{{ url_for('static',filename='Images/user.png')}}" alt=""></a>
+            </div>
+        </div>
+    </header>
+  {% if user %}
+    <div class="profile-box">
+      <div class="profile-header">
+        <img src="{{ url_for('static',filename='Images/user.png')}}" alt="">
+        <h2> Hello! {{ user.name }}</h2>
+        <div class="logout">
+          <button style="border: none; background-color: #fff;" >
+            <img id="logout-btn" src="{{ url_for('static',filename='Images/logout.svg')}}" alt="" style="width: 35px; height: 35px; background-color: #ffffff;" class="logout-img" onclick="logoutNow()">
+          </button>
+          <p style="margin-left: 3px;">Logout</p>
+        </div>
+      </div>
+      <div class="details">
+        <p><strong>Age:</strong> {{ user.age }}</p>
+        <p><strong>Gender:</strong> {{ user.gender }}</p>
+      </div>
+
+      <div class="report-buttons">
+        <h3>Your Reports: 📅 </h3>
+        {% if reports %}
+          {% for report in reports %}
+            <form id="report-form-{{ report.id }}" style="display:inline;">
+              <button type="button" onclick="loadReport('{{ report.report_date }}', '{{ report.id }}')" style="color: black; font-size: 16px; padding: 6px 12px; text-align: center;">
+                {{ report.report_date.strftime('%d-%b-%Y') }}
+              </button>
+            </form>
+          {% endfor %}
+          <div id="report-details" style="margin-top: 20px; display: none;" ></div>
+        {% else %}
+          <p>No reports available.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="login-msg">
+      <p>Please <a href="/register">login</a> to view your profile.</p>
+    </div>
+  {% endif %}
+
+  <script>
+    function logoutNow() {
+      window.location.href = "/logout";
+    }
+
+    function loadReport(date, reportId) {
+      document.getElementById("report-details").style.display="block";
+      fetch(`/get_report/${reportId}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' }
+      })
+      .then(res => res.json())
+      .then(data => {
+        const div = document.getElementById('report-details');
+        if (data.error) {
+          div.innerHTML = `<p>${data.error}</p>`;
+        } else {
+          div.innerHTML = `
+            <h4>📝 Report for : ${date}</h4>
+            <p><strong>🧠 Prediction:</strong> ${data.prediction}</p>
+            <p><strong>⚠️ Risk Factors:</strong></p>
+            <ul style="margin-left: 30px;">${data.risk_factors.split(',').map(f => `<li>${f.trim()}</li>`).join('')}</ul>
+            <p><strong>✅ Suggestions:</strong></p>
+            <ul style="margin-left: 30px;">${data.suggestions.split(',').map(f => `<li>${f.trim()}</li>`).join('')}
+          `;
+        }
+      });
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Predict</title>  
+    <link rel="stylesheet" href="{{ url_for('static',filename='animations.css')}}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* background: url("{{ url_for('static',filename='Images/detect-background.jpg')}}");
+      background-size: cover; */
+      background-color: white;
+      background-image: conic-gradient(from 120deg at 50% 30%, #ff7b00, #fff8d5, #ffc802);
+      padding: 0;
+    }
+    .back-button {
+      position: absolute;
+      top: 50px;
+      left: 50px;
+      background: linear-gradient(160deg,#8cff00,#68bd00,#597931);
+      color: white;
+      text-decoration: none;
+      font-size: 24px;
+      padding: 10px 15px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+      opacity: 0;
+      transform: translateX(0px);
+      transition: all 1s ease;
+      animation: slideInFromLeft 3s forwards;
+    }
+    .back-button:hover {
+    background-color: #388E3C;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateX(0px);
+      transition: all 1s ease;
+      animation: slideInFromLeft 1s forwards;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .scrollable-section {
+    max-height: 200px; /* adjust based on your layout */
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 20
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: linear-gradient(160deg,#73d000,#5eab00,#597931);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;
+      margin: 20px auto;
+    }
+    button:hover{
+      background: #597931;
+    }
+    #result {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 30px;
+      color: #333;
+    }
+
+    #reportbtn {
+      background: none;
+      border: none;
+      font-size: 30px;
+      cursor: pointer;
+      display: block;          /* puts it on a new line */
+      margin: 8px auto 0 auto; /* centers it below text */
+      color: inherit;          /* keeps it natural */
+      transition: transform 0.2s;
+    }
+
+    #reportbtn:hover {
+      transform: scale(1.2);   /* optional zoom effect */
+    }
+
+      #reportDetails {
+        max-width: 700px;
+        margin: 50px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    #savebutton{
+      background-color: white;
+      color: #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-left: 520px;
+    }
+    #savebutton:hover{
+      background-color: #ccc;
+      border: #333;
+      transition: transform 0.2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    
+  </style>
+</head>
+<body>
+    <a href="{{ url_for('home')}}" class="back-button" title="Go Back">
+        &#8592;
+      </a>
+    <div class="container">
+    <h1>Mental Health Prediction</h1>
+    
+    <form id="predictionForm" method="post">
+     <div class="scrollable-section">
+      <div class="form-group">
+        <label>Breaks During Work</label>
+        <select name="s1">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Time on Hobbies Weekly</label>
+        <select name="s2">
+          <option>Select an option</option>
+          <option>None</option>
+          <option>Less than 2 hours</option>
+          <option>2-5 hours</option>
+          <option>More than 5 hours</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Procrastination</label>
+        <select name="s3">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Motivation to Start Day</label>
+        <select name="s4">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Outdoor Time Daily</label>
+        <select name="s5">
+          <option>Select an option</option>
+          <option>None</option>
+          <option>less than 30 minutes</option>
+          <option>30-60 minutes</option>
+          <option>More than 1 hour</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Feeling Lonely</label>
+        <select name="s6">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Mindfulness Practice</label>
+        <select name="s7">
+          <option>Select an option</option>
+          <option>Never</option>
+          <option>Rarely</option>
+          <option>Sometimes</option>
+          <option>Regularly</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Unexplained Fatigue</label>
+        <select name="s8">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Stress-Related Heart Rate Change</label>
+        <select name="s9">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Stomach Issues</label>
+        <select name="s10">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Energy Levels</label>
+        <select name="s11">
+          <option>Select an option</option>
+          <option>Consistently high</option>
+          <option>Mostly stable</option>
+          <option>Frequently low</option>
+          <option>Very low</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Muscle Tension</label>
+        <select name="s12">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Weight Fluctuation</label>
+        <select name="s13">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Restlessness</label>
+        <select name="s14">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label>Shallow Breathing</label>
+        <select name="s15">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Sweating/Shaking</label>
+        <select name="s16">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Burnout</label>
+        <select name="s17">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Difficulty Concentrating</label>
+        <select name="s18">
+          <option>Select an option</option>
+          <option>Rearely/Never</option>
+          <option>Sometimes</option>
+          <option>often</option>
+          <option>Always</option>
+        </select>
+      </div>
+    </div>
+
+      <button type="submit">Test Result</button>
+    </form>
+
+    <div id="result">
+      <span id="predictionText"></span><br>
+      <button id="reportbtn" style="display: none;">📄</button>
+    </div>
+  </div>
+
+  <!-- Hidden report section below form -->
+  <div id="reportDetails" style="display: block;">
+      <h3>📝 Prediction Report</h3>
+      <p>The model predicted <strong id="predictionResult">—</strong> with high confidence.</p>
+      <h4>⚠️ Risk Factors:</h4>
+      <ul id="riskFactors"></ul>
+      <h4>✅ Suggestions:</h4>
+      <ul id="suggestions"></ul>
+
+    </div>
+    
+
+  <!-- Report Section -->
+  <!-- <div class="report" id="reportSection">
+    <h1>Prediction Report</h1>
+    <div id="result"></div>
+  </div> -->
+
+  <script>
+    let finalPrediction = "";
+    let finalRiskFactors = "";
+    let finalSuggestions = "";
+
+    function generateReportSuggestions(inputs) {
+      const riskFactors = [];
+      const suggestions = [];
+
+      if (inputs.breaksDuringWork !== "Always") {
+        riskFactors.push("Irregular or insufficient breaks during work");
+        suggestions.push("Try to take short, consistent breaks during work to reduce mental fatigue and increase productivity.");
+      }
+      if (inputs.motivationToStartDay == "Rarely/Never" || inputs.motivationToStartDay == "Sometimes") {
+        riskFactors.push("Low motivation to start the day");
+        suggestions.push("Establish a positive morning routine with small goals or affirmations to improve your daily motivation.");
+      }
+      if (inputs.outdoorTimeDaily == "None" || inputs.outdoorTimeDaily == "Less than 30 minutes") {
+        riskFactors.push("Limited exposure to natural light or outdoor activities");
+        suggestions.push("Spending more time outdoors can help improve mood and reduce stress. Aim for at least 30 minutes a day.");
+      }
+      if (inputs.energyLevels !== "Frequently low"||inputs.energyLevels == "Very low") {
+        riskFactors.push("Low energy levels");
+        suggestions.push("Ensure you're getting enough sleep and consider reducing screen time before bed.");
+      }
+      if (inputs.restlessness == "Often" || inputs.restlessness == "Always") {
+        riskFactors.push("High levels of restlessness");
+        suggestions.push("Practice relaxation techniques like deep breathing, meditation, or short walks to reduce restlessness.");
+      }
+      if (inputs.StressRelatedHeartRateChange !== "Rarely/Never") {
+        riskFactors.push("Not practicing meditation for stress relief");
+        suggestions.push("Consider daily meditation or mindfulness to manage stress and improve heart rate regulation.");
+      }
+      if (inputs.shallowBreathing == "Often" || inputs.shallowBreathing == "Always") {
+        riskFactors.push("Frequent shallow breathing");
+        suggestions.push("Practice deep breathing exercises to improve oxygen flow and reduce anxiety.");
+      }
+      if (inputs.Procrastination == "Often" || inputs.Procrastination == "Always") {
+        riskFactors.push("Procrastination in task management");
+        suggestions.push("Break tasks into smaller steps and try productivity tools to stay on track.");
+      }
+      return { riskFactors, suggestions };
+    }
+
+    function getPredictionExplanation(prediction) {
+      switch (prediction) {
+        case "Anxiety":
+          return "Anxiety is characterized by persistent worry or fear that can interfere with daily activities. It often includes symptoms like restlessness, rapid heartbeat, and difficulty concentrating.";
+        case "Eating Disorder":
+          return "Eating disorders involve unhealthy eating habits that can seriously affect physical and mental health. It includes conditions like anorexia, bulimia, and binge-eating disorder.";
+        case "Borderline Personality Disorder":
+          return "Borderline Personality Disorder affects how you feel about yourself and others. It can lead to problems in emotional regulation, self-image, and unstable relationships.";
+        case "Substance Use Disorders":
+          return "Substance Use Disorders involve the excessive use of alcohol, drugs, or other substances, leading to dependency and a decline in physical and mental health.";
+        case "Depression":
+          return "Depression is more than just feeling sad. It can lead to a persistent feeling of emptiness, loss of interest, fatigue, and changes in sleep or appetite patterns.";
+        case "Bipolar Disorder":
+          return "Bipolar Disorder causes extreme mood swings that include emotional highs (mania) and lows (depression), affecting energy levels and decision-making ability.";
+        case "ADHD":
+          return "Attention-Deficit/Hyperactivity Disorder (ADHD) involves difficulty with attention, impulsivity, and hyperactivity. It can impact productivity, learning, and behavior.";
+        case "PTSD":
+          return "Post-Traumatic Stress Disorder (PTSD) is triggered by experiencing or witnessing a traumatic event. Symptoms may include flashbacks, nightmares, and severe anxiety.";
+        case "Schizophrenia":
+          return "Schizophrenia is a severe mental disorder affecting how a person thinks, feels, and behaves. It may involve delusions, hallucinations, and disorganized thinking.";
+        default:
+          return "No detailed explanation is available for this condition.";
+      }
+    }
+
+    document.getElementById("predictionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const formData = {};
+    const selects = document.querySelectorAll("select");
+
+    let allSelected = true;
+
+    selects.forEach((select, index) => {
+        const value = select.value;
+        if (value === "Select an option") {
+            allSelected = false;
+        } else {
+            formData[`s${index + 1}`] = value;
+        }
+    });
+
+    if (!allSelected) {
+        alert("Please select an option for all fields.");
+        return;
+    }
+
+    // Send to Flask backend
+    fetch("http://127.0.0.1:5000/detect", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("predictionText").textContent = `🧠 Predicted: ${data.prediction}`;
+        
+        const reportBtn = document.getElementById("reportbtn");
+        reportBtn.style.display = "inline-block";
+  
+        reportBtn.onclick = function () {
+        const reportBox = document.getElementById("reportDetails");
+        reportBox.style.display = "block";
+
+        const inputs = {
+          breaksDuringWork: document.querySelector('[name="s1"]').value,
+          motivationToStartDay: document.querySelector('[name="s2"]').value,
+          outdoorTimeDaily: document.querySelector('[name="s3"]').value,
+          energyLevels: document.querySelector('[name="s4"]').value,
+          restlessness: document.querySelector('[name="s5"]').value
+        };
+        const reportData = generateReportSuggestions(inputs);
+        const explanation = getPredictionExplanation(data.prediction);
+
+        const allFactorsCount = 8;
+        const affectedCount = reportData.riskFactors.length;
+        const riskPercentage = allFactorsCount > 0
+          ? Math.round((affectedCount / allFactorsCount) * 100)
+          : 0;
+
+        // Only generate risk percentage line if risk is present
+        const riskPercentageLine = riskPercentage > 0
+          ? `<p><strong>Mental Health Affected:</strong> ${riskPercentage}%</p>`
+          : ''; // blank if 0
+
+        const riskFactorsList = reportData.riskFactors.length > 0
+          ? `
+            <p><strong>⚠️ Possible Risk Factors:</strong></p>
+            <ul>${reportData.riskFactors.map(r => `<li>${r}</li>`).join('')}</ul>
+          `
+          : `<p>🎉 <strong>Great job!</strong> No mental health risk detected based on your responses.</p>`;
+
+        const suggestionsList = reportData.suggestions.length > 0
+          ? `
+            <p><strong>✅ Suggestions:</strong></p>
+            <ul>${reportData.suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
+          `
+          : '';  
+
+        finalPrediction = data.prediction;
+        finalRiskFactors = reportData.riskFactors.join(', ');
+        finalSuggestions = reportData.suggestions.join(', ');
+        
+        reportBox.innerHTML = `
+          <h3>📝 Prediction Report</h3>
+          <p><strong>Prediction:</strong> ${data.prediction}</p>
+          <p><strong>Explanation:</strong></p>
+          <p>${explanation}</p>
+          <p><strong>Confidence:</strong> 88%</p>
+          ${riskPercentageLine}
+          ${riskFactorsList}
+          ${suggestionsList}
+          <p style="font-size: 12px; color: gray;">
+            This result is generated by a machine learning model and is not a substitute for professional help.
+          </p>
+          <button id="savebutton" onclick="saveReport()">💾 Save Report</button>
+        `;
+      };
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+});
+
+function saveReport() {
+    const reportContent = document.getElementById("reportDetails").innerHTML;
+
+    let jsonData = {
+      prediction: finalPrediction,
+      risk_factors: finalRiskFactors,
+      suggestions: finalSuggestions
+      };
+
+    fetch("/save_report", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(jsonData),
+    })
+    .then(response => response.json())
+    .then(data => {
+      alert(data.message);
+    })
+    .catch(error => console.error("Error saving report:", error));
+  }
+
+document.getElementById("reportbtn").addEventListener("click", () => {
+  const reportBox = document.getElementById("reportDetails");
+  reportBox.style.display = "block";
+});
+
+  </script>
+</body>
+</html>
+

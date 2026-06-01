@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <div class="view">
+    <div class="upper-header">Take a step for your Mental Health. <a href="#">From now</a></div><br>
+    <header>
+        <a href="#" class="title"><img src="{{ url_for('static',filename='Images/logo-black.png')}}" alt=""></a>
+        <div class="nav-bar">
+            <div class="nav-items">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="{{ url_for('about')}}">About</a>
+                <a href="{{ url_for('register')}}">Register</a>
+                <a href="{{ url_for('detect')}}">Detect</a>
+                <a href="{{ url_for('contact')}}">Contact</a>
+                <a href="{{ url_for('profile')}}" ><img id="profile-picture" src="{{ url_for('static',filename='Images/user.png')}}" alt=""></a>
+            </div>
+        </div>
+    </header>
+    <section>
+        <h1>start your<br><span>mental Wellness</span><br>Journey</h1>
+    </section>
+    <div class="about">
+        <p>About Us</p>
+        <h1>Gives a correct status, Perfect<br>Suggestions, Provide Guidence </h1>
+        <div class="about-main">
+            <p>We believe mental health is a crucial part of overall wellness, and early detection can make a significant difference. Our mission is to empower individuals by providing them with the resources and tools to take proactive steps in managing their mental health. Whether you're looking for professional advice, self-care tips, or mental health assessments, we're here to support you on your journey.</p>
+            <div class="services">
+                <p><img src="{{ url_for('static',filename='Images/dignosis.svg')}}" alt="">Early Diagnosis</p>
+                <p><img src="{{ url_for('static',filename='Images/suggestions.svg')}}" alt="">Perfect Recommendation</p>
+                <p><img src="{{ url_for('static',filename='Images/guidence.svg')}}" alt="">Guidance</p>
+                <p><img src="{{ url_for('static',filename='Images/Expert support.svg')}}" alt="">Expert Support</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="innerpeace">
+        <div class="intro">
+            <div class="msg">
+                <p>Your Journey to Mental Wellness Starts with Self-Care</p>
+                <a href="#">Learn More</a>
+            </div>
+        </div>
+        <div class="explain">
+            <div class="content active">
+                <h1>do<br><span>meditate</span></h1>
+                <p> Regular meditation practices can have transformative effects on your mind and body. By doing regularly, you can achieve greater mental clarity, emotional balance, and resilience.</p>
+                <a href="#">Read More</a>
+            </div>
+            <div class="content">
+                <h1>write<br><span>journal</span></h1>
+                <p>Writing a journal is important for mental and emotional health for several reasons.It serves as a therapeutic tool that creates safe space to explore thoughts, emotion and experiences.</p>
+                <a href="#">Read More</a>
+            </div>
+            <div class="content">
+                <h1>listen<br><span>music</span></h1>
+                <p>Music can be a powerful and accesible way to manage stress, improve emotional well-being. Certain types of music can improve concentration and memory.</p>
+                <a href="#">Read More</a>
+            </div>
+            <div class="content">
+                <h1>Explore<br><span>Nature</span></h1>
+                <p>Immersing ourselves in natural surroundings, we gain mental clarity, feel more connected to the world, and experience emotional balance, all of which are essential for maintaining good mental health. </p>
+                <a href="#">Read More</a>
+            </div>
+        
+            <img class="img-slide active" src="{{ url_for('static',filename='Images/meditation.jpg')}}" alt="">
+            <img class="img-slide" src="{{ url_for('static',filename='Images/journal.jpg')}}" alt="">
+            <img class="img-slide" src="{{ url_for('static',filename='Images/music.jpg')}}" alt="">
+            <img class="img-slide" src="{{ url_for('static',filename='Images/nature.jpg')}}" alt="">
+        
+            <div class="slider-navigation">
+                <div class="nav-btn active"></div>
+                <div class="nav-btn "></div>
+                <div class="nav-btn "></div>
+                <div class="nav-btn "></div>
+            </div>
+        </div>
+    </div>
+    <div class="login">
+        <h1>Track Your Mental Health and Discover Happiness</h1>
+        <div class="login-page">
+            <div class="login-content">
+                <h1>Login Here</h1>
+                <form action="/login" id="login-details" method="post">
+                    <label>Username</label><br>
+                    <input id="username" placeholder="Enter Username"><br>
+                    <label>Password</label><br>
+                    <input type="password" id="password" placeholder="Password"><br>
+                    <button type="submit" id="login">Login</button>
+                </form>
+            </div>
+            <div class="right">
+                <h2>Welcome to login</h2>
+                <p>Don't have an account?</p>
+                <a href="{{ url_for('register')}}">Sign up</a>
+            </div>
+        </div>
+    </div>
+    </div>
+    <footer>
+        <div class="footer-logo">
+            <img src="{{ url_for('static',filename='Images/logo-white.png')}}" alt="">
+        </div>
+        <div class="footer-main">
+            <ul>
+                <p class="imp">Services</p>  
+                <p>Individual Therapy</p>
+                <p>Group Counseling</p>
+                <p>Mindfulness & Meditation</p>
+                <p>Stress Management</p>
+                <p>Relationship Counseling</p>
+                <p>Anxiety & Depression</p>
+            </ul>
+            <ul>
+                <p class="imp">Contact</p>
+                <p><img class="contact" src="{{ url_for('static',filename='Images/location.svg')}}" alt="">SSBT COET Jalgaon<br>425001</p>
+                <p><img class="contact" src="{{ url_for('static',filename='Images/phone.svg')}}" alt="">0257 225 8393</p>
+                <p><img class="contact" src="{{ url_for('static',filename='Images/email.svg')}}" alt="">ssacscjalgaon@gmail.com</p>
+            </ul>
+            <ul>
+                <p class="imp">Support</p>
+                <p>Help Center</p>
+                <p>FAQ</p>
+                <p>Community</p>
+                <p>Contact us</p>
+                <p>Customer Support</p>
+            </ul>
+            <ul>
+                <p class="imp">Get in Touch</p>
+                <img class="connect" src="{{ url_for('static',filename='Images/instagram.svg')}}" alt="">
+                <img class="connect" src="{{ url_for('static',filename='Images/x-twitter.svg')}}" alt="">
+                <img class="connect" src="{{ url_for('static',filename='Images/facebook.svg')}}" alt="">
+                <img class="connect" src="{{ url_for('static',filename='Images/youtube.svg')}}" alt="">
+                
+            </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-right">
+            © All rights reserved 2024
+        </div>
+    </footer>
+     
+    <script>
+        const btns=document.querySelectorAll(".nav-btn");
+        const slides=document.querySelectorAll(".img-slide");
+        const contents=document.querySelectorAll(".content");
+
+        var sliderNav=function(manual){
+            btns.forEach((btn)=> {
+                btn.classList.remove("active")
+            });
+            slides.forEach((slide)=> {
+                slide.classList.remove("active")
+            });
+            contents.forEach((content)=> {
+                content.classList.remove("active")
+            });
+
+            btns[manual].classList.add("active");
+            slides[manual].classList.add("active");
+            contents[manual].classList.add("active");
+
+        }
+        btns.forEach((btn,i) => {
+            btn.addEventListener("click",()=>{
+                sliderNav(i);
+            });
+        });
+
+        document.getElementById("login-details").addEventListener("submit", function (event) {
+        event.preventDefault(); // prevent default form submission
+
+        let jsonData = {
+          username: document.getElementById("username").value,
+          password: document.getElementById("password").value
+        };
+
+
+        fetch("http://127.0.0.1:5000/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(jsonData),
+        })
+          .then(response => response.json())
+          .then(data => {
+            if (data.message) {
+              alert("Login successful!");
+              window.location.href = "/profile"; // Redirect after success
+            } 
+            else if (data.error) {
+              alert("Login failed: " + data.error);
+            }
+          })
+          .catch(error => {
+            console.error("Error:", error);
+            alert("Something went wrong!");
+          });
+      });
+    </script>
+</body>
+</html>
